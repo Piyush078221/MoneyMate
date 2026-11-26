@@ -1,0 +1,125 @@
+import { Link, useNavigate } from 'react-router-dom'
+import { Mail, LockKeyhole, Wallet } from "lucide-react"
+import { useAuth } from "../context/AuthContext"
+import { useState } from 'react'
+
+function Login() {
+    const navigate = useNavigate()
+    const { login } = useAuth()
+
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [error, setError] = useState('')
+    const [loading, setLoading] = useState(false)
+    
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        console.log('Login form submitted')
+        setError('')
+        setLoading(true)
+
+        try {
+            await login(email, password)
+            navigate('/dashboard')
+        } catch (err) {
+            setError(
+                err.response?.data?.message ||
+                'Unable to log in. Please try again.'
+            )
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
+            <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg border border-slate-100">
+
+                <div className="flex flex-col items-center mb-8">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-600 text-white mb-4">
+                        <Wallet size={28} />
+                    </div>
+
+                    <h1 className="text-2xl font-bold text-slate-900">
+                        Welcome Back
+                    </h1>
+
+                    <p className="mt-2 text-sm font-bold text-slate-500">
+                        Sign in to continue to MoneyMate
+                    </p>
+                </div>
+
+                {error && (
+                    <div className="mb-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+
+                    <div>
+                        <label className="mb-2 block text-sm font-medium text-slate-700">
+                            Email address
+                        </label>
+
+                        <div className="relative">
+                            <Mail size={18}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                            />
+
+                            <input type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="you@example.com"
+                                autoComplete="email"
+                                required
+                                className="w-full rounded-lg border border-slate-300 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" 
+                            />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label className="mb-2 block text-sm font-medium text-slate-700">
+                            Password
+                        </label>
+
+                        <div className="relative">
+                            <LockKeyhole size={18}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                            />
+
+                            <input type="password"  value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                placeholder="Enter your password"
+                                autoComplete="current-password"
+                                required
+                                className="w-full rounded-lg border border-slate-300 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                            />
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full rounded-lg bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                        {loading ? 'Signing in...' : 'Sign in'}
+                    </button>
+
+                </form>
+
+                <p className="mt-6 text-center text-sm text-slate-500">
+                    Don't have an account?{' '}
+                    <Link to="/register"
+                        className="font-semibold text-indigo-600 hover:text-indigo-700"
+                    >
+                        Create Account
+                    </Link>
+                </p>
+
+            </div>
+        </div>
+    )
+}
+
+export default Login
