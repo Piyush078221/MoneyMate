@@ -173,7 +173,10 @@ export const getCategoryAnalytics = async (req, res) => {
         // Group expenses by category
         const categoryGroups = await prisma.transaction.groupBy({
             by: ["categoryId"],
-            where,
+            where: {
+                ...where,
+                type: "EXPENSE"
+            },
             _sum: {
                 amount: true
             }
@@ -236,7 +239,7 @@ export const getCategoryAnalytics = async (req, res) => {
     } catch (error) {
         console.error("Category analytics error:", error);
 
-        return res.status(5000).json({
+        return res.status(500).json({
             success: false,
             message: "Failed to retrieve category analytics"
         });

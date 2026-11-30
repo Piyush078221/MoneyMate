@@ -1,9 +1,10 @@
 import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { z } from "zod";
+import { success, z } from "zod";
 import prisma from "../prismaClient.js";
 import defaultCategories from "../constants/defaultCategories.js";
+import authMiddleware from "../middleware/authMiddleware.js"
 
 const router = express.Router();
 
@@ -171,6 +172,186 @@ router.post("/login", async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Something went wrong during login"
+        });
+    }
+});
+
+// GET /api/auth/me
+router.get("/me", authMiddleware, async (req, res) => {
+    try {
+        const user = await prisma.user.findUnique({
+            where: {
+                id: req.user.id
+            },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                createdAt: true,
+                updatedAt: true
+            }
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            user
+        });
+    } catch (error) {
+        console.error("Get profile error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Something went wrong while fetching profile"
+        });
+    }
+});
+
+// Profile update validation
+const updateProfileSchema = z.object({
+    name: z.string().trim().min(2).max(50)
+});
+
+// PUT /api/auth/profile
+router.put("/profile", authMiddleware, async (req, res) => {
+    try {
+        const result = updateProfileSchema.safeParse(req.body);
+
+        if (!result.success) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid profile details",
+                errors: result.error.issues.map(issue => ({
+                    field: issue.path.join("."),
+                    message: issue.message
+                }))
+            });
+        }
+
+        const {name} = result.data;
+
+        const user = await prisma.user.update({
+            where: {
+                id: req.user.id
+            },
+            data: {
+                name
+            },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                createdAt: true,
+                updatedAt: true
+            }
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Profile updated successfully",
+            user
+        });
+    } catch (error) {
+        console.error("Update profile error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Something went wrong while updating profile"
+        });
+    }
+});
+
+// Change password validation
+const changePasswordSchema = z.object({
+    currentPassword: z.string().min(1),
+    newPassword: z.string().min(8).max(72)
+});
+
+// PUT /api/auth/change-password
+router.put("/change-password", authMiddleware, async (req, res) => {
+    try {
+        const result = changePasswordSchema.safeParse(req.body);
+
+        if (!result.success) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid password details",
+                errors: result.error.issues.map(issue => ({
+                    field: issue.path.join("."),
+                    message: issue.message
+                }))
+            });
+        }
+
+        const {currentPassword, newPassword} = result.data;
+
+        const user = await prisma.user.findUnique({
+            where: {
+                id: req.user.id
+            },
+            select: {
+                id: true,
+                passwordHash: true
+            }
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        const passwordMatch = await bcrypt.compare(
+            currentPassword, user.passwordHash
+        );
+
+
+        if (!passwordMatch) {
+            return res.status(400).json({
+                success: false,
+                message: "Current password is incorrect"
+            });
+        }
+
+        const samePassword = await bcrypt.compare(
+            newPassword, user.passwordHash
+        );
+
+        if (samePassword) {
+            return res.status(400).json({
+                success: false,
+                message: "New password must be different from current password"
+            });
+        }
+
+        const newPasswordHash = await bcrypt.hash(newPassword, 12);
+
+        await prisma.user.update({
+            where: {
+                id: req.user.id
+            },
+            data: {
+                passwordHash: newPasswordHash
+            }
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Password changed successfully"
+        });
+    } catch (error) {
+        console.error("Change password error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Something went wrong while changing password"
         });
     }
 });

@@ -41,8 +41,10 @@ function isValidCurrency(currency) {
 
 function Accounts() {
     const [accounts, setAccounts] = useState([]);
+    const [inactiveAccounts, setInactiveAccounts] = useState([]);
+    const [inactiveError, setInactiveError] = useState('');
+    
     const [accountBalances, setAccountBalances] = useState([]);
-
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
@@ -52,7 +54,9 @@ function Accounts() {
     const [showForm, setShowForm] = useState(false);
     const [editingAccount, setEditingAccount] = useState(null);
 
+
     const [deletingId, setDeletingId] = useState(null);
+    const [reactivatingId, setReactivatingId] = useState(null);
 
     const [formData, setFormData] = useState({
         name: '',
@@ -70,9 +74,10 @@ function Accounts() {
             const results = await Promise.allSettled([
                 api.get('/accounts'),
                 api.get('/transactions/summary'),
+                api.get('/accounts/inactive'),
             ]);
 
-            const [accountsResult, summaryResult] = results;
+            const [accountsResult, summaryResult, inactiveAccountsResult] = results;
 
             // Handle accounts response
             if (accountsResult.status === 'fulfilled') {
@@ -99,6 +104,25 @@ function Accounts() {
                     'Unable to load current balances. Please refresh the page.'
                 )
             }
+
+            // Handle inactive accounts response
+            if (inactiveAccountsResult.status === 'fulfilled') {
+                setInactiveAccounts(
+                    inactiveAccountsResult.value.data.accounts || []
+                );
+                setInactiveError('');
+            } else {
+                console.error(
+                    'Failed to fetch inactive accounts:',
+                    inactiveAccountsResult.reason
+                );
+
+                setInactiveAccounts([]);
+                setInactiveError(
+                    'Unable to load inacative accounts. Please refresh the page.'
+                );
+            }
+
         } catch (err) {
             console.error('Failed to fetch accounts:', err)
 
@@ -232,6 +256,43 @@ function Accounts() {
             setDeletingId(null);
         }
     }
+
+    const handleReactivate = async (account) => {
+        if (reactivatingId) return;
+
+        setReactivatingId(account.id);
+        setError('');
+        setSuccess('');
+
+        try {
+            await api.patch(`/accounts/${account.id}/reactivate`);
+
+            setSuccess(
+                `"${account.name}" has been reactivated successsfully.`
+            );
+        } catch (err) {
+            console.error('Account reactivation failed:', err);
+
+            setError(
+                err.response?.data?.message ||
+                (err.request
+                    ? 'Unable to coonect to the server. Please check your internet connection.'
+                    : 'Unable to reactivate account. Please try again.'
+                )
+            );
+
+            setReactivatingId(null);
+            return;
+        }
+
+        try {
+            await fetchAccounts();
+        } catch (err) {
+            console.error('Failed to refresh accounts after reactivation:', err);
+        } finally {
+            setReactivatingId(null);
+        }
+    };
 
     const getCurrentBalance = (account) => {
         if (balanceError) {
@@ -535,6 +596,90 @@ function Accounts() {
                     ))}
                 </div>
             )}
+
+            {/* Inactive Accounts Section */}
+            <div className="mt-10">
+
+                <div className="mb-5 flex items-center justify-between">
+                    <h3 className="font-bold text-slate-800">
+                        Inactive Accounts ({inactiveAccounts.length})
+                    </h3>
+                </div>
+
+                {inactiveError && (
+                    <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">
+                        {inactiveError}
+                    </div>
+                )}
+
+                {inactiveAccounts.length === 0 ? (
+                    <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm">
+                        <p className="text-sm text-slate-500">
+                            No inactive accounts.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+
+                        {inactiveAccounts.map((account) => (
+                            <div key={account.id} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                                <div className="flex items-start justify-between">
+
+                                    <div className="flex items-center gap-3">
+                                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+                                            <CreditCard size={23} />
+                                        </div>
+
+                                        <div>
+                                            <h4 className="font-bold text-slate-800">
+                                                {account.name}
+                                            </h4>
+
+                                            <p className="mt-1 text-xs text-slate-400">
+                                                {accountTypes.find(
+                                                    (type) => type.value === account.type
+                                                )?.label || account.type}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-500">
+                                        Inactive
+                                    </span>
+                                </div>
+
+                                <div className="mt-6 border-t border-slate-100 pt-5">
+                                    
+                                    <p className="text-xs font-medium text-slate-400">
+                                        Opening Balance
+                                    </p>
+
+                                    <h3 className="mt-2 text-xl font-bold text-slate-900">
+                                        {formatCurrency(
+                                            account.openingBalance, account.currency
+                                        )}
+                                    </h3>
+
+                                    <button onClick={() => handleReactivate(account)} disabled={reactivatingId !== null} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60">
+                                        {reactivatingId === account.id ? (
+                                            <Loader2 size={16} className="animate-spin" />
+                                        ) : (
+                                            <RefreshCw size={16} />
+                                        )}
+
+                                        {reactivatingId === account.id
+                                            ? 'Reactivating...'
+                                            : 'Reactivate Account'}
+                                    </button>
+
+                                </div>
+                            </div>
+                        ))}
+
+                    </div>
+                )}
+
+            </div>
         </div>
     )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import api from "../services/api";
 
 function formatCurrency(amount, currency = "INR") {
@@ -9,18 +10,123 @@ function formatCurrency(amount, currency = "INR") {
     }).format(Number(amount) || 0);
 }
 
+const CATEGORY_COLORS = [
+    "#6366F1",
+    "#10B981",
+    "#F59E0B",
+    "#EF4444",
+    "#8B5CF6",
+    "#06B6D4",
+    "#F97316",
+    "#EC4899",
+];
+
+function getDateRange(range, customStartDate, customEndDate) {
+    const today = new Date();
+
+    const formatDate = (date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    };
+
+    switch (range) {
+        case "thisMonth":
+            return {
+                startDate: formatDate(
+                    new Date(today.getFullYear(), today.getMonth(), 1)
+                ),
+                endDate: formatDate(today)
+            };
+        
+        case "lastMonth":
+            return {
+                startDate: formatDate(
+                    new Date(today.getFullYear(), today.getMonth() - 1, 1)
+                ),
+                endDate: formatDate(
+                    new Date(today.getFullYear(), today.getMonth(), 0)
+                )
+            };
+
+        case "thisYear":
+            return {
+                startDate: formatDate(
+                    new Date(today.getFullYear(), 0, 1)
+                ),
+                endDate: formatDate(today)
+            };
+        
+            case "custom":
+                return {
+                startDate: customStartDate,
+                endDate: customEndDate
+            };
+        
+        default:
+            return {};
+    }
+}
+
+function getDateRangeLabel(range, customStartDate, customEndDate) {
+    switch (range) {
+        case "thisMonth":
+            return "Showing expenses for this month";
+
+        case "lastMonth":
+            return "Showing expenses for last month";
+
+        case "thisYear":
+            return "Showing expenses for this year";
+
+        case "custom":
+            if (!customStartDate || customEndDate) {
+                return "Select both dates to view analytics";
+            }
+
+            return `Showing expenses from ${new Date(
+                `${customStartDate}T00:00:00`
+            ).toLocaleDateString("en-IN")} to ${new Date(
+                `${customEndDate}T00:00:00`
+            ).toLocaleDateString("en-IN")}`;
+
+        default:
+            return "Showing expenses for all time";
+    }
+}
+
 function CategoriesAnalytics() {
     const [analytics, setAnalytics] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    const [selectedRange, setSelectedRange] = useState("all");
+    const [startDate, setStartDate] = useState("");
+    const [endDate, setEndDate] = useState("");
+
     useEffect(() => {
         const fetchAnalytics = async () => {
+            // Wait untll both custom dates ar selected
+            if (
+                selectedRange === "custom" && (!startDate || !endDate)
+            ) {
+                setLoading(false);
+                return;
+            }
+
             try {
                 setLoading(true);
                 setError("");
 
-                const response = await api.get("/analytics/categories");
+                const dateRange = getDateRange(
+                    selectedRange, startDate, endDate
+                );
+
+                const response = await api.get("/analytics/categories", {
+                    params: dateRange
+                });
 
                 setAnalytics(response.data);
                 console.log("Categories Analytics:", response.data);
@@ -37,7 +143,7 @@ function CategoriesAnalytics() {
         };
 
         fetchAnalytics();
-    }, []);
+    }, [selectedRange, startDate, endDate]);
 
     return (
         <div className="space-y-6">
@@ -49,6 +155,50 @@ function CategoriesAnalytics() {
                     Track where your money is going.
                 </p>
             </div>
+
+            {/* Date Range Filter */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <label htmlFor="dateRange" className="text-sm font-medium text-slate-700">
+                    Filter by:
+                </label>
+
+                <select id="dateRange" value={selectedRange}
+                    onChange={(e) => setSelectedRange(e.target.value)}
+                    className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                >
+                    <option value="all">All Time</option>
+                    <option value="thisMonth">This Month</option>
+                    <option value="lastMonth">Last Month</option>
+                    <option value="thisYear">This Year</option>
+                    <option value="custom">Custom Date Range</option>
+                </select>
+            </div>
+
+            {/* Selected Date Range Label */}
+            <p className="text-xs text-slate-500">
+                {getDateRangeLabel(selectedRange, startDate, endDate)}
+            </p>
+
+            {selectedRange === "custom" && (
+                <div className="flex flex-wrap items-center gap-4">
+                    <div>
+                        <label htmlFor="startDate" className="mb-1 block text-sm font-medium text-slate-700">
+                            Start Date
+                        </label>
+
+                        <input type="date" id="startDate" value={startDate}
+                        max={endDate || undefined} onChange={(e) => setStartDate(e.target.value)} className="rounded-lg border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+                    </div>
+
+                    <div>
+                        <label htmlFor="startDate" className="mb-1 block text-sm font-medium text-slate-700">
+                            End Date
+                        </label>
+
+                        <input type="date" id="endDate" value={endDate} min={startDate || undefined} max={new Date().toLocaleDateString("en-CA")} onChange={(e) => setEndDate(e.target.value)} className="rounded-lg border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+                    </div>
+                </div>
+            )}
 
             {loading && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-6">
@@ -80,6 +230,26 @@ function CategoriesAnalytics() {
                             Total spending across all categories
                         </p>
                     </div>
+
+                    {analytics.categories.length > 0 && (
+                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                            <p className="text-sm font-medium text-slate-500">
+                                Top Spending Category
+                            </p>
+
+                            <h3 className="mt-3 text-xl font-bold text-slate-900">
+                                {analytics.categories[0].categoryName}
+                            </h3>
+
+                            <p className="mt-2 text-2xl font-bold text-indigo-600">
+                                {formatCurrency(analytics.categories[0].totalAmount)}
+                            </p>
+
+                            <p className="mt-2 text-2xl text-slate-500">
+                                {Number(analytics.categories[0].percentage).toFixed(1)}% of total expenses
+                            </p>
+                        </div>
+                    )}
                  </div>
 
                  {analytics.categories.length === 0 ? (
@@ -93,8 +263,115 @@ function CategoriesAnalytics() {
                         </p>
                     </div>
                  ) : (
-                    <div>
-                        {/* Category breakdown will be added in the next step */}
+                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div>
+                            <h3 className="text-lg font-semibold text-slate-900">
+                                Spending Breakdown
+                            </h3>
+
+                            <p className="mt-1 text-sm text-slate-500">
+                                See where your money is going.
+                            </p>
+                        </div>
+
+                        {/* Total Expenses */}
+                        <div className="mt-5 rounded-xl bg-slate-50 p-4">
+                            <p className="text-xs font-medium text-slate-500">
+                                Total Expenses
+                            </p>
+
+                            <h3 className="mt-2 text-2xl font-bold text-slate-900">
+                                {formatCurrency(analytics.totalExpense)}
+                            </h3>
+                        </div>
+
+                        {/* Category Spending Donut Chart */}
+                        <div className="relative mt-6 h-80 w-full">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <PieChart>
+                                    <Pie data={analytics.categories}
+                                        dataKey="totalAmount"
+                                        nameKey="categoryName" cx="50%" cy="50%"
+                                        innerRadius={65} outerRadius={95}
+                                        paddingAngle={3} stroke="none" label={false}
+                                    >
+                                        {analytics.categories.map((category, index) => (
+                                            <Cell
+                                                key={category.categoryId ||
+                                                    category.categoryName
+                                                }
+                                                fill={
+                                                    CATEGORY_COLORS[
+                                                        index % CATEGORY_COLORS.length
+                                                    ]
+                                                }
+                                            />
+                                        ))}
+                                    </Pie>
+
+                                    <Tooltip formatter={(value) => formatCurrency(Number(value))} />
+                                </PieChart>
+                            </ResponsiveContainer>
+
+                            <div  className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                                <p className="text-xs font-medium text-slate-500">
+                                    Total Expenses
+                                </p>
+                                <p className="text-lg font-bold text-slate-900">
+                                    {formatCurrency(analytics.totalExpense)}
+                                </p>
+                            </div>
+
+                            {/* Category Legend */}
+                            <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-3">
+                                {analytics.categories.map((category, index) => (
+                                    <div
+                                        key={category.categoryId || category.categoryName} className="flex items-center gap-2"
+                                    >
+                                        <div className="h-3 w-3 rounded-full" style={{backgroundColor: CATEGORY_COLORS[index % CATEGORY_COLORS.length]}} />
+
+                                        <span className="text-xs font-medium text-slate-600">
+                                            {category.categoryName}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Category List */}
+                        <div className="mt-6 space-y-6">
+                            {analytics.categories.map((category, index) => (
+                                <div key={category.categoryId || category.categoryName}>
+                                    <div className="flex items-center justify-between gap-4">
+                                        <p className="text-sm font-medium text-slate-700">
+                                            {category.categoryName}
+                                        </p>
+
+                                        <div className="text-right">
+                                            <p className="text-sm font-semibold text-slate-900">
+                                                {formatCurrency(category.totalAmount)}
+                                            </p>
+
+                                            <p className="text-xs text-slate-500">
+                                                {Number(category.percentage).toFixed(1)}%
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    {/* Spending Progress Bar */}
+                                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                                        <div className="h-full rounded-full transition-all duration-500" style={{
+                                            width: `${Math.min(
+                                                Math.max(Number(category.percentage) || 0, 0), 100
+                                            )}%`,
+                                            backgroundColor: CATEGORY_COLORS[
+                                                index % CATEGORY_COLORS.length
+                                            ]
+                                        }} />
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                  )}
                 </>

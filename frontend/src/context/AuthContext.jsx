@@ -58,6 +58,17 @@ export function AuthProvider({ children }) {
         setUser(null)
     }
 
+    // Updated looged-in user information
+    const updateUser = (updatedUser) => {
+        const newUser = {
+            ...user,
+            ...updatedUser
+        }
+
+        sessionStorage.setItem('user', JSON.stringify(newUser))
+        setUser(newUser)
+    }
+
     const value = {
         token,
         user,
@@ -65,6 +76,7 @@ export function AuthProvider({ children }) {
         login,
         register,
         logout,
+        updateUser
     }
 
     return (

@@ -11,6 +11,7 @@ import Accounts from './pages/Accounts';
 import Transactions from './pages/Transactions';
 import Categories from './pages/Categories';
 import CategoriesAnalytics from './pages/CategoriesAnalytics';
+import SettingsPage from './pages/Settings';
 
 const navigation = [
   { name: 'Dashboard', icon: LayoutDashboard },
@@ -353,6 +354,18 @@ function Dashboard() {
         </div>
 
         <div className="flex-1 px-4 py-8">
+
+          {/* Sidebar Welcome Message */}
+          <div className="mb-8 px-3">
+            <h2 className="text-base font-bold text-slate-800">
+              Welcome Back, {user?.name?.split(" ")[0] || "User"}!
+            </h2>
+
+            <p className="mt-1 text-xs leading-relaxed text-slate-400">
+              Good to see you managing your finances.
+            </p>
+          </div>
+
           <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
             Workspace
           </p>
@@ -908,6 +921,8 @@ function Dashboard() {
             <Categories />
           ) : activePage === "Categories Analytics" ? (
             <CategoriesAnalytics />
+          ) : activePage ===  "Settings" ? (
+            <SettingsPage />
           ) : (
             <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-600">
