@@ -1,7 +1,7 @@
 import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { success, z } from "zod";
+import { z } from "zod";
 import prisma from "../prismaClient.js";
 import defaultCategories from "../constants/defaultCategories.js";
 import authMiddleware from "../middleware/authMiddleware.js"
@@ -187,6 +187,9 @@ router.get("/me", authMiddleware, async (req, res) => {
                 id: true,
                 name: true,
                 email: true,
+                currency: true,
+                dateFormat: true,
+                locale: true,
                 createdAt: true,
                 updatedAt: true
             }
@@ -265,6 +268,20 @@ router.put("/profile", authMiddleware, async (req, res) => {
             message: "Something went wrong while updating profile"
         });
     }
+});
+
+// Preferences Validation
+const updatePreferencesSchema = z.object({
+    currency: z.literal("INR"),
+    dateFormat: z.enum([
+        "DD/MM/YYYY",
+        "MM/DD/YYYY",
+        "YYYY-MM-DD"
+    ]),
+    locale: z.enum([
+        "en-IN",
+        "en-US"
+    ])
 });
 
 // Change password validation
@@ -352,6 +369,56 @@ router.put("/change-password", authMiddleware, async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Something went wrong while changing password"
+        });
+    }
+});
+
+// PUT /api/auth/preferences
+router.put("/preferences", authMiddleware, async (req, res) => {
+    try {
+        const result = updatePreferencesSchema.safeParse(req.body);
+
+        if (!result.success) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid preferences",
+                errors: result.error.issues.map(issue => ({
+                    field: issue.path.join("."),
+                    message: issue.message
+                }))
+            });
+        }
+
+        const {currency, dateFormat, locale} = result.data;
+
+        const user = await prisma.user.update({
+            where: {
+                id: req.user.id
+            },
+            data: {
+                currency,
+                dateFormat,
+                locale
+            },
+            select: {
+                id: true,
+                currency: true,
+                dateFormat: true,
+                locale: true
+            }
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Preferences updated successfully",
+            preferences: user
+        });
+    } catch (error) {
+        console.error("Change preference error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Something went wrong while updating preferences"
         });
     }
 });

@@ -336,7 +336,7 @@ function Accounts() {
 
             {/* Messages */}
             {error && (
-                <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                <div className="mb-5 rounded-xl border border-red-200 bg-red-200 px-4 py-3 text-sm text-red-600">
                     {error}
                 </div>
             )}
@@ -477,7 +477,7 @@ function Accounts() {
 
             {/* Account list */}
             <div className="mb-5 flex items-center justify-between">
-                <h3 className="font-bold text-slate-800">
+                <h3 className="font-bold text-slate-800 dark:text-slate-400">
                     All Accounts ({accounts.length})
                 </h3>
 
@@ -495,16 +495,16 @@ function Accounts() {
             </div>
 
             {loading ? (
-                <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-400 dark:border-gray-700 dark:bg-gray-800">
                     Loading your accounts...
                 </div>
             ) : accounts.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+                <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm dark:border-gray-700 dark:bg-gray-800">
                     <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-teal-600">
                         <Wallet size={30} />
                     </div>
 
-                    <h3 className="mt-5 text-lg font-bold text-slate-800">
+                    <h3 className="mt-5 text-lg font-bold text-slate-400">
                         No accounts yet
                     </h3>
 
@@ -521,11 +521,11 @@ function Accounts() {
                     </button>
                 </div>
             ) : (
-                <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 ">
                     {accounts.map((account) => (
                         <div
                             key={account.id}
-                            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
                         >
                             <div className="flex items-start justify-between">
                                 <div className="flex items-center gap-3">
@@ -538,11 +538,11 @@ function Accounts() {
                                     </div>
 
                                     <div>
-                                        <h4 className="font-bold text-slate-800">
+                                        <h4 className="font-bold text-slate-400">
                                             {account.name}
                                         </h4>
 
-                                        <p className="mt-1 text-xs text-slate-400">
+                                        <p className="mt-1 text-xs text-slate-500">
                                             {accountTypes.find(
                                                 (type) => type.value === account.type
                                             )?.label || account.type}
@@ -582,7 +582,7 @@ function Accounts() {
                                     Current Balance
                                 </p>
 
-                                <h3 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+                                <h3 className="mt-2 text-2xl font-bold tracking-tight text-slate-500">
                                     {getCurrentBalance(account) === null
                                         ? "Unavailable"
                                         : formatCurrency(
@@ -601,7 +601,7 @@ function Accounts() {
             <div className="mt-10">
 
                 <div className="mb-5 flex items-center justify-between">
-                    <h3 className="font-bold text-slate-800">
+                    <h3 className="font-bold text-slate-800 dark:text-slate-400">
                         Inactive Accounts ({inactiveAccounts.length})
                     </h3>
                 </div>
@@ -613,8 +613,8 @@ function Accounts() {
                 )}
 
                 {inactiveAccounts.length === 0 ? (
-                    <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm">
-                        <p className="text-sm text-slate-500">
+                    <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                        <p className="text-sm text-slate-400">
                             No inactive accounts.
                         </p>
                     </div>
@@ -622,7 +622,7 @@ function Accounts() {
                     <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
 
                         {inactiveAccounts.map((account) => (
-                            <div key={account.id} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                            <div key={account.id} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
                                 <div className="flex items-start justify-between">
 
                                     <div className="flex items-center gap-3">
@@ -631,7 +631,7 @@ function Accounts() {
                                         </div>
 
                                         <div>
-                                            <h4 className="font-bold text-slate-800">
+                                            <h4 className="font-bold text-slate-400">
                                                 {account.name}
                                             </h4>
 
@@ -643,7 +643,7 @@ function Accounts() {
                                         </div>
                                     </div>
 
-                                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-500">
+                                    <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-slate-500">
                                         Inactive
                                     </span>
                                 </div>
@@ -654,7 +654,7 @@ function Accounts() {
                                         Opening Balance
                                     </p>
 
-                                    <h3 className="mt-2 text-xl font-bold text-slate-900">
+                                    <h3 className="mt-2 text-xl font-bold text-slate-400">
                                         {formatCurrency(
                                             account.openingBalance, account.currency
                                         )}

@@ -178,7 +178,7 @@ function Categories() {
             {/* Summary Cards */}
             <div className='grid gap-5 sm:grid-cols-2'>
 
-                <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
+                <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800'>
                     <div className="flex items-center justify-between">
                         <div>
                             <p className="text-sm font-medium text-slate-500">
@@ -196,7 +196,7 @@ function Categories() {
                     </div>
                 </div>
 
-                <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm'>
+                <div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800'>
                     <div className="flex items-center justify-between">
                         <div>
                             <p className="text-sm font-medium text-slate-500">
@@ -230,11 +230,11 @@ function Categories() {
             )}
 
             {/* Category list */}
-            <section className='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6'>
+            <section className='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-gray-700 dark:bg-gray-800'>
                 
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
-                        <h3 className="font-bold">Your Categories</h3>
+                        <h3 className="font-bold text-slate-500">Your Categories</h3>
 
                         <p className='mt-1 text-xs text-slate-400'>
                             {categories.length} categories available
@@ -242,13 +242,13 @@ function Categories() {
                     </div>
 
                     {/* Filters */}
-                    <div className="flex rounded-xl bg-slate-100 p-1">
+                    <div className="flex rounded-xl bg-slate-700 p-1">
                         {filters.map((filter) => (
                             <button key={filter.value}
                                 onClick={() => setActiveFilter(filter.value)}
                                 className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
                                     activeFilter === filter.value
-                                        ? 'bg-white text-slate-900 shadow-sm'
+                                        ? 'bg-slate-400 text-slate-900 shadow-sm'
                                         : 'text-slate-500 hover:text-slate-900'
                                 }`}
                             >
@@ -286,7 +286,7 @@ function Categories() {
                                     <div className='flex min-w-0 items-center gap-3'>
 
                                         <div
-                                            className={`flex h-11 shrink-0 items-center justify-center rounded-xl ${
+                                            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                                                 isIncome
                                                     ? 'bg-emerald-50 text-emerald-600'
                                                     : 'bg-rose-50 text-rose-600'
@@ -300,7 +300,7 @@ function Categories() {
                                         </div>
 
                                         <div className='min-w-0'>
-                                            <p className="truncate text-sm font-semibold text-slate-800">
+                                            <p className="truncate text-sm font-semibold text-slate-400">
                                                 {category.name}
                                             </p>
 
@@ -348,10 +348,10 @@ function Categories() {
             {showModal && (
                 <div className='fixed inset-0 z-100 flex items-center justify-center bg-black/40 p-4'>
 
-                    <div className='w-full max-w-md rounded-2xl bg-white p-6 shadow-xl'>
+                    <div className='w-full max-w-md rounded-2xl bg-slate-700 p-6 shadow-xl'>
 
                         <div className='flex items-center justify-between'>
-                            <h3 className='text-lg font-bold'>
+                            <h3 className='text-lg font-bold text-slate-400'>
                                 {editingCategory
                                     ? 'Edit Category' : 'Add New Category'
                                 }
@@ -367,7 +367,7 @@ function Categories() {
                         <form onSubmit={handleSubmit} className='mt-6 space-y-5'>
 
                             <div>
-                                <label className='mb-2 block text-sm font-medium text-slate-700'>
+                                <label className='mb-2 block text-sm font-medium text-slate-400'>
                                     Category Name
                                 </label>
 
@@ -383,7 +383,7 @@ function Categories() {
                             </div>
 
                             <div>
-                                <label className='mb-2 block text-sm font-medium text-slate-700'>
+                                <label className='mb-2 block text-sm font-medium text-slate-400'>
                                     Category Type
                                 </label>
 
@@ -392,7 +392,7 @@ function Categories() {
                                         ...formData,
                                         type: e.target.value,
                                     })}
-                                    className='w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100'
+                                    className='w-full rounded-xl border border-slate-200 bg-slate-400 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100'
                                 >
                                     <option value="INCOME">Income</option>
                                     <option value="EXPENSE">Expense</option>
@@ -409,13 +409,13 @@ function Categories() {
 
                                 <button type='button' 
                                     onClick={() => setShowModal(false)}
-                                    className='flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50'
+                                    className='flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-400 hover:bg-slate-600'
                                 >
                                     Cancel
                                 </button>
 
                                 <button type='submit' disabled={saving}
-                                    className='flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60'
+                                    className='flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-600 disabled:cursor-not-allowed disabled:opacity-60'
                                 >
                                     {saving && (
                                         <Loader2 size={16} className='animate-spin' />

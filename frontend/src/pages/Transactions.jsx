@@ -339,9 +339,9 @@ function Transactions() {
       )}
 
       {showForm && (
-        <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
           <div className="mb-6 flex items-center justify-between">
-            <h3 className="text-lg font-bold text-slate-800">
+            <h3 className="text-lg font-bold text-slate-500">
               {editingTransactionId ? "Edit Transaction" : "Add New Transaction"}
             </h3>
 
@@ -357,7 +357,7 @@ function Transactions() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Transaction Type */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label className="mb-2 block text-sm font-medium text-slate-500">
                 Transaction Type
               </label>
 
@@ -373,7 +373,7 @@ function Transactions() {
                   }
                   className={`rounded-xl border px-4 py-3 text-sm font-semibold transition ${
                     formData.type === "EXPENSE"
-                      ? "border-rose-500 bg-rose-50 text-rose-600"
+                      ? "border-rose-500 bg-rose-100 text-rose-600"
                       : "border-slate-200 text-slate-500 hover:bg-slate-50"
                   }`}
                 >
@@ -391,7 +391,7 @@ function Transactions() {
                   }
                   className={`rounded-xl border px-4 py-3 text-sm font-semibold transition ${
                     formData.type === "INCOME"
-                      ? "border-emerald-500 bg-emerald-50 text-emerald-600"
+                      ? "border-emerald-500 bg-emerald-100 text-emerald-600"
                       : "border-slate-200 text-slate-500 hover:bg-slate-50"
                   }`}
                 >
@@ -402,7 +402,7 @@ function Transactions() {
 
             {/* Amount */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label className="mb-2 block text-sm font-medium text-slate-500">
                 Amount (₹)
               </label>
 
@@ -421,7 +421,7 @@ function Transactions() {
 
             {/* Description */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label className="mb-2 block text-sm font-medium text-slate-500">
                 Description
               </label>
 
@@ -438,7 +438,7 @@ function Transactions() {
 
             {/* Account */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label className="mb-2 block text-sm font-medium text-slate-500">
                 Account
               </label>
 
@@ -461,7 +461,7 @@ function Transactions() {
 
             {/* Category */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
+              <label className="mb-2 block text-sm font-medium text-slate-500">
                 Category
               </label>
 
@@ -484,7 +484,7 @@ function Transactions() {
 
             {/* Date */}
             <div>
-              <label className="mb-2 text-sm font-medium text-slate-700">
+              <label className="mb-2 text-sm font-medium text-slate-500">
                 Transaction Date
               </label>
 
@@ -503,7 +503,7 @@ function Transactions() {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex flex-1 items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex flex-1 items-center justify-center rounded-xl bg-slate-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? "Saving..." : editingTransactionId ? "Update Transaction" : "Save Transaction"}
               </button>
@@ -512,7 +512,7 @@ function Transactions() {
                 type="button"
                 onClick={resetForm}
                 disabled={saving}
-                className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+                className="rounded-xl border border-slate-500 px-5 py-3 text-sm font-semibold text-slate-400 transition hover:bg-slate-500 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -521,11 +521,11 @@ function Transactions() {
         </div>
       )}
 
-      <div className="mb-5 space-y-4">
+      <div className="mb-5 space-y-4 rounded-2xl">
 
         <div className="mb-5 flex items-center justify-between">
 
-          <h3 className="font-bold text-slate-800">
+          <h3 className="font-bold text-slate-500">
             All Transactions ({sortedTransactions.length})
           </h3>
 
@@ -544,7 +544,7 @@ function Transactions() {
           <input type="text" value={searchTerm} 
             onChange={(e) => setSearchTerm(e.target.value)} 
             placeholder="Search by description, category or account..."
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
           />
         </div>
 
@@ -586,7 +586,7 @@ function Transactions() {
 
             <input type="date" value={startDate} 
               onChange={(e) => setStartDate(e.target.value)} 
-              max={endDate || undefined} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+              max={endDate || undefined} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
             />
           </div>
 
@@ -597,7 +597,7 @@ function Transactions() {
 
             <input type="date" value={endDate} 
               onChange={(e) => setEndDate(e.target.value)} 
-              min={startDate || undefined} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+              min={startDate || undefined} className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
             />
           </div>
 
@@ -612,20 +612,20 @@ function Transactions() {
             </label>
 
             <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100">
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100">
                 <option value="DATE">Date</option>
                 <option value="AMOUNT">Amount</option>
               </select>
           </div>
 
           <div>
-            <label className="mb-2 block text-xs font-medium text-slate-500">
+            <label className="mb-2 pt-5 block text-xs font-medium text-slate-500">
               Sort Order
             </label>
 
             <select value={sortOrder} 
               onChange={(e) => setSortOrder(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100">
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100">
                 <option value="DESC">
                   {sortBy === "DATE" ? "Newest Date" : "Highest First"}
                 </option>
@@ -649,13 +649,13 @@ function Transactions() {
         
         {/* Transactions Per Page */}
         <div className="flex items-center justify-between gap-3">
-          <label htmlFor="pageSize" className="text-sm font-medium text-slate-600">
+          <label htmlFor="pageSize" className="text-sm font-medium text-slate-500">
             Rows per page
           </label>
 
           <select id="pageSize" value={pageSize}
             onChange={(e) => setPageSize(Number(e.target.value))}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-400 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
           >
             <option value={10}>10</option>
             <option value={20}>20</option>
@@ -674,8 +674,8 @@ function Transactions() {
             <button key={item.value} onClick={() => setFilter(item.value)}
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                 filter === item.value
-                  ? "bg-slate-900 text-white"
-                  : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                  ? "bg-slate-700 text-white"
+                  : "border border-slate-200 bg-slate-200 text-slate-600 hover:bg-slate-100"
               }`}
             >
               {item.label}
@@ -687,11 +687,11 @@ function Transactions() {
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-700">
           Loading transactions...
         </div>
       ) : sortedTransactions.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+        <div className="rounded-2xl border border-slate-200 px-6 py-16 text-center shadow-sm">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-teal-600">
             {/* <ArrowLeftRight size={30} /> */}
             <ArrowLeftRight size={30} />
@@ -709,7 +709,7 @@ function Transactions() {
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="rounded-2xl border border-slate-200 shadow-sm dark:border-gray-700 dark:bg-gray-700">
           <div className="divide-y divide-slate-100">
             {paginatedTransactions.map((transaction) => (
               <div
@@ -720,7 +720,7 @@ function Transactions() {
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       transaction.type === "INCOME"
-                        ? "bg-emerald-50 text-emerald-600"
+                        ? "bg-emerald-50 text-emerald-900"
                         : "bg-rose-50 text-rose-600"
                     }`}
                   >
@@ -732,7 +732,7 @@ function Transactions() {
                   </div>
 
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-slate-800">
+                    <p className="truncate text-sm font-medium text-slate-300">
                       {transaction.description ||
                         transaction.category?.name ||
                         "Transaction"}
@@ -768,13 +768,13 @@ function Transactions() {
                   <div className="flex items-center gap-2">
 
                     {/* Edit Transaction */}
-                    <button type="button" onClick={() => handleEdit(transaction)} title="Edit Transaction" className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:bg-teal-50 hover:text-teal-600"
+                    <button type="button" onClick={() => handleEdit(transaction)} title="Edit Transaction" className="rounded-lg border border-slate-200 p-2 text-slate-300 transition hover:bg-teal-50 hover:text-teal-600"
                     >
                       <Pencil size={16} />
                     </button>
 
                     {/* Delete Transaction */}
-                    <button type="button" onClick={() => handleDelete(transaction)} disabled={deletingId === transaction.id} title="Delete Transaction" className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
+                    <button type="button" onClick={() => handleDelete(transaction)} disabled={deletingId === transaction.id} title="Delete Transaction" className="rounded-lg border border-slate-200 p-2 text-slate-300 transition hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {deletingId === transaction.id ? (
                         <RefreshCw size={16} className="animate-spin" />
@@ -795,23 +795,23 @@ function Transactions() {
 
       {/* Pagination Controls */}
       {!loading && sortedTransactions.length > 0 && (
-        <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-700 dark:bg-gray-700">
 
           {/* Transaction Count */}
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-300">
             Showing{" "}
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-slate-300">
               {startIndex + 1}
             </span>
             {" - "}
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-slate-300">
               {Math.min(endIndex, sortedTransactions.length)}
             </span>
             {" of "}
-            <span className="font-semibold text-slate-800">
+            <span className="font-semibold text-slate-300">
               {sortedTransactions.length}
             </span>
-            {"transactions"}
+            {" transactions"}
           </p>
 
           {/* Navigation */}
@@ -820,19 +820,19 @@ function Transactions() {
             <button type="button" 
               onClick={() =>setCurrentPage((prev) => prev - 1)}
               disabled={safeCurrentPage === 1}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Previous
             </button>
 
-            <span className="whitespace-nowrap text-sm font-medium text-slate-600">
+            <span className="whitespace-nowrap text-sm font-medium text-slate-300">
               Page {safeCurrentPage} of {totalPages}
             </span>
 
             <button type="button" 
               onClick={() =>setCurrentPage((prev) => prev + 1)}
               disabled={safeCurrentPage === totalPages}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-400 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next
             </button>

@@ -158,13 +158,13 @@ function CategoriesAnalytics() {
 
             {/* Date Range Filter */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <label htmlFor="dateRange" className="text-sm font-medium text-slate-700">
+                <label htmlFor="dateRange" className="text-sm font-medium text-slate-500">
                     Filter by:
                 </label>
 
                 <select id="dateRange" value={selectedRange}
                     onChange={(e) => setSelectedRange(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="rounded-lg border border-slate-300 bg-slate-600 px-4 py-2 text-sm text-slate-200 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                 >
                     <option value="all">All Time</option>
                     <option value="thisMonth">This Month</option>
@@ -201,7 +201,7 @@ function CategoriesAnalytics() {
             )}
 
             {loading && (
-                <div className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
                     <p className="text-sm text-slate-500">
                         Loading analytics...
                     </p>
@@ -217,12 +217,12 @@ function CategoriesAnalytics() {
             {!loading && !error && analytics && (
                 <>
                  <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
                         <p className="text-sm font-medium text-slate-500">
                             Total Expenses
                         </p>
 
-                        <h3 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
+                        <h3 className="mt-4 text-3xl font-bold tracking-tight text-slate-400">
                             {formatCurrency(analytics.totalExpense)}
                         </h3>
 
@@ -232,12 +232,12 @@ function CategoriesAnalytics() {
                     </div>
 
                     {analytics.categories.length > 0 && (
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-800">
                             <p className="text-sm font-medium text-slate-500">
                                 Top Spending Category
                             </p>
 
-                            <h3 className="mt-3 text-xl font-bold text-slate-900">
+                            <h3 className="mt-3 text-xl font-bold text-slate-400">
                                 {analytics.categories[0].categoryName}
                             </h3>
 
@@ -263,9 +263,9 @@ function CategoriesAnalytics() {
                         </p>
                     </div>
                  ) : (
-                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-gray-600 dark:bg-gray-800">
                         <div>
-                            <h3 className="text-lg font-semibold text-slate-900">
+                            <h3 className="text-lg font-semibold text-slate-300">
                                 Spending Breakdown
                             </h3>
 
@@ -275,12 +275,12 @@ function CategoriesAnalytics() {
                         </div>
 
                         {/* Total Expenses */}
-                        <div className="mt-5 rounded-xl bg-slate-50 p-4">
-                            <p className="text-xs font-medium text-slate-500">
+                        <div className="mt-5 rounded-xl bg-slate-50 p-4 dark:border-gray-500 dark:bg-gray-600">
+                            <p className="text-xs font-medium text-slate-300">
                                 Total Expenses
                             </p>
 
-                            <h3 className="mt-2 text-2xl font-bold text-slate-900">
+                            <h3 className="mt-2 text-2xl font-bold text-slate-800">
                                 {formatCurrency(analytics.totalExpense)}
                             </h3>
                         </div>
@@ -317,7 +317,7 @@ function CategoriesAnalytics() {
                                 <p className="text-xs font-medium text-slate-500">
                                     Total Expenses
                                 </p>
-                                <p className="text-lg font-bold text-slate-900">
+                                <p className="text-lg font-bold text-slate-300">
                                     {formatCurrency(analytics.totalExpense)}
                                 </p>
                             </div>
@@ -330,7 +330,7 @@ function CategoriesAnalytics() {
                                     >
                                         <div className="h-3 w-3 rounded-full" style={{backgroundColor: CATEGORY_COLORS[index % CATEGORY_COLORS.length]}} />
 
-                                        <span className="text-xs font-medium text-slate-600">
+                                        <span className="text-xs font-medium text-slate-200">
                                             {category.categoryName}
                                         </span>
                                     </div>
@@ -343,16 +343,16 @@ function CategoriesAnalytics() {
                             {analytics.categories.map((category, index) => (
                                 <div key={category.categoryId || category.categoryName}>
                                     <div className="flex items-center justify-between gap-4">
-                                        <p className="text-sm font-medium text-slate-700">
+                                        <p className="text-sm font-medium text-slate-400">
                                             {category.categoryName}
                                         </p>
 
                                         <div className="text-right">
-                                            <p className="text-sm font-semibold text-slate-900">
+                                            <p className="text-sm font-semibold text-slate-500">
                                                 {formatCurrency(category.totalAmount)}
                                             </p>
 
-                                            <p className="text-xs text-slate-500">
+                                            <p className="text-xs text-slate-300">
                                                 {Number(category.percentage).toFixed(1)}%
                                             </p>
                                         </div>
