@@ -102,7 +102,7 @@ export const getAnalyticsOverview = async (req, res) => {
     } catch (error) {
         console.error("Analytics overview error:", error);
 
-        return res.status(5000).json({
+        return res.status(500).json({
             success: false,
             message: "Failed to retrieve analytics overview"
         });

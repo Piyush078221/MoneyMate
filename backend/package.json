@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch server.js",
-    "start": "tsx server.js"
+    "start": "tsx server.js",
+    "build": "prisma generate"
   },
   "keywords": [],
   "author": "",
