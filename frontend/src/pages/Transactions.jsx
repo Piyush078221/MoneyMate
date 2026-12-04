@@ -18,7 +18,7 @@ function formatCurrency(amount, currency = "INR") {
   }).format(Number(amount) || 0);
 }
 
-function Transactions() {
+function Transactions({ onTransactionChange }) {
   const [transactions, setTransactions] = useState([]);
   const [filter, setFilter] = useState("ALL");
   const [accounts, setAccounts] = useState([]);
@@ -234,6 +234,7 @@ function Transactions() {
       setSuccess("Transaction deleted successfully.");
 
       await fetchData();
+      onTransactionChange?.();
     } catch (err) {
       console.error("Transaction deletion failed:", err);
 
@@ -284,6 +285,7 @@ function Transactions() {
       resetForm();
 
       await fetchData();
+      onTransactionChange?.();
     } catch (err) {
       console.error("Transaction save failed:", err);
 
@@ -689,7 +691,7 @@ function Transactions() {
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-700">
+        <div className="rounded-2xl border border-slate-200 bg-white py-16 text-center text-sm text-slate-300 dark:border-gray-700 dark:bg-gray-700">
           Loading transactions...
         </div>
       ) : sortedTransactions.length === 0 ? (

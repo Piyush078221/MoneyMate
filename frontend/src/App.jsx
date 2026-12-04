@@ -224,6 +224,8 @@ function Dashboard() {
   const [transactions, setTransactions] = useState([]);
   const [allTransactions, setAllTransactions] = useState([]);
 
+  const [transactionRefreshKey, setTransactionRefreshKey] = useState(0);
+
   // Global Search
   const normalizedSearch = searchQuery.trim().toLowerCase();
 
@@ -362,7 +364,7 @@ function Dashboard() {
     };
 
     loadDashboardData();
-  }, [dateRange, customStartDate, customEndDate]);
+  }, [dateRange, customStartDate, customEndDate, transactionRefreshKey]);
 
   const handleLogout = () => {
     logout()
@@ -1157,7 +1159,7 @@ function Dashboard() {
           ) : activePage === "Accounts" ? (
             <Accounts />
           ) : activePage === "Transactions" ? (
-            <Transactions />
+            <Transactions onTransactionChange={() => {setTransactionRefreshKey((previous) => previous + 1)}} />
           ) : activePage === "Categories" ? (
             <Categories />
           ) : activePage === "Categories Analytics" ? (
