@@ -148,8 +148,10 @@ function Transactions() {
     setSelectedCategory("ALL");
     setStartDate("");
     setEndDate("");
+    setFilter("ALL");
     setSortBy("DATE");
     setSortOrder("DESC");
+    setCurrentPage(1);
   }
 
   const resetForm = () => {
@@ -619,7 +621,7 @@ function Transactions() {
           </div>
 
           <div>
-            <label className="mb-2 pt-5 block text-xs font-medium text-slate-500">
+            <label className="mb-2 block text-xs font-medium text-slate-500">
               Sort Order
             </label>
 
