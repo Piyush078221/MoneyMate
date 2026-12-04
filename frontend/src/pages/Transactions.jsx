@@ -77,7 +77,7 @@ function Transactions() {
 
     const matchesStartDate = !startDate || transactionDate >= startDate;
 
-    const matchesEndDate = !endDate || transactionDate >= endDate;
+    const matchesEndDate = !endDate || transactionDate <= endDate;
 
     const matchesDateRange = matchesStartDate && matchesEndDate;
 
@@ -145,7 +145,7 @@ function Transactions() {
   const clearFilters = () => {
     setSearchTerm("");
     setSelectedAccount("ALL");
-    setSelectedCategory("All");
+    setSelectedCategory("ALL");
     setStartDate("");
     setEndDate("");
     setSortBy("DATE");
@@ -499,7 +499,7 @@ function Transactions() {
             </div>
 
             {/* Buttons */}
-            <div className="flex flex-cols gap-3 pt-2 sm:flex-row">
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <button
                 type="submit"
                 disabled={saving}
@@ -604,7 +604,7 @@ function Transactions() {
         </div>
 
         {/* Sorting Options */}
-        <div className="grid-grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
           <div>
             <label className="mb-2 block text-xs font-medium text-slate-500">
@@ -716,7 +716,7 @@ function Transactions() {
                 key={transaction.id}
                 className="flex items-center justify-between gap-3 p-5"
               >
-                <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       transaction.type === "INCOME"
