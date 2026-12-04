@@ -2,16 +2,19 @@ import {
   Wallet, TrendingUp, LayoutDashboard, ArrowLeftRight, CreditCard, Tags, Settings, Bell, Search, Plus, TrendingDown, Menu, X, CircleDollarSign,
   ShieldCheck, LogOut} from 'lucide-react';
 import api from './services/api';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Accounts from './pages/Accounts';
-import Transactions from './pages/Transactions';
-import Categories from './pages/Categories';
-import CategoriesAnalytics from './pages/CategoriesAnalytics';
-import SettingsPage from './pages/Settings';
+// Lazy-loaded pages
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const Accounts = lazy(() => import('./pages/Accounts'));
+const Transactions = lazy(() => import('./pages/Transactions'));
+const Categories = lazy(() => import('./pages/Categories'));
+const CategoriesAnalytics = lazy(
+  () => import('./pages/CategoriesAnalytics')
+);
+const SettingsPage = lazy(() => import('./pages/Settings'));
 
 const navigation = [
   { name: 'Dashboard', icon: LayoutDashboard },
@@ -1186,41 +1189,64 @@ function Dashboard() {
 }
 
 function App() {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated } = useAuth();
 
   return (
-    <Routes>
-      <Route path="/"
-        element={<Navigate to={isAuthenticated ? '/dashboard' : '/login'} replace />}
-      />
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-600 dark:bg-slate-950 dark:text-slate-300">
+          Loading MoneyMate...
+        </div>
+      }
+    >
+      <Routes>
+        <Route path="/"
+          element={
+            <Navigate
+              to={isAuthenticated ? '/dashboard' : '/login'}
+              replace
+            />
+          }
+        />
 
-      <Route path="/register"
-        element={
-          <GuestRoute>
-            <Register />
-          </GuestRoute>
-        }
-      />
+        <Route path="/register"
+          element={
+            <GuestRoute>
+              <Register />
+            </GuestRoute>
+          }
+        />
 
-      <Route path="/login"
-        element={<GuestRoute>
-          <Login />
-        </GuestRoute>}
-      />
+        <Route
+          path="/login"
+          element={
+            <GuestRoute>
+              <Login />
+            </GuestRoute>
+          }
+        />
 
-      <Route path="/dashboard" element={<ProtectedRoute>
-          <Dashboard />
-        </ProtectedRoute>}
-      />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
 
-      <Route path="*"
-        element={<Navigate to={isAuthenticated ? '/dashboard' : '/login'}
-        replace />}
-      />
-
-    </Routes>
-
-  )
+        <Route
+          path="*"
+          element={
+            <Navigate
+              to={isAuthenticated ? '/dashboard' : '/login'}
+              replace
+            />
+          }
+        />
+      </Routes>
+    </Suspense>
+  );
 }
 
 export default App;
