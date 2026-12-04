@@ -355,15 +355,15 @@ function Accounts() {
 
             {/* Account form */}
             {showForm && (
-                <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/20">
                     <div className="mb-6 flex items-center justify-between">
-                        <h3 className="text-lg font-bold">
+                        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                             {editingAccount ? 'Edit Account' : 'Create New Account'}
                         </h3>
 
                         <button
                             onClick={resetForm}
-                            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
                         >
                             <X size={20} />
                         </button>
@@ -372,7 +372,7 @@ function Accounts() {
                     <form onSubmit={handleSubmit}>
                         <div className="grid gap-5 sm:grid-cols-2">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
+                                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
                                     Account Name
                                 </label>
 
@@ -385,12 +385,12 @@ function Accounts() {
                                     minLength={2}
                                     maxLength={50}
                                     required
-                                    className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-teal-400 dark:focus:ring-teal-900/40"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
+                                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
                                     Account Type
                                 </label>
 
@@ -399,7 +399,7 @@ function Accounts() {
                                     value={formData.type}
                                     onChange={handleChange}
                                     required
-                                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:ring-teal-900/40"
                                 >
                                     {accountTypes.map((type) => (
                                         <option
@@ -413,7 +413,7 @@ function Accounts() {
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
+                                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
                                     Opening Balance
                                 </label>
 
@@ -426,12 +426,12 @@ function Accounts() {
                                     min="0"
                                     step="0.01"
                                     required
-                                    className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-teal-400 dark:focus:ring-teal-900/40"
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
+                                <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
                                     Currency
                                 </label>
 
@@ -445,7 +445,7 @@ function Accounts() {
                                     maxLength={3}
                                     pattern="[A-Za-z]{3}"
                                     required
-                                    className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm uppercase outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+                                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 uppercase outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-teal-400 dark:focus:ring-teal-900/40"
                                 />
                             </div>
                         </div>
@@ -454,7 +454,7 @@ function Accounts() {
                             <button
                                 type="button"
                                 onClick={resetForm}
-                                className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                                className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                             >
                                 Cancel
                             </button>
